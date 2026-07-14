@@ -2,6 +2,8 @@ import Navbar from './components/layout/Navbar';
 import Hero from './sections/home/Hero';
 import TrustBar from './sections/home/TrustBar';
 import Problems from './sections/home/Problems';
+import HowWeHelp from './sections/home/HowWeHelp';
+import ServicesPreview from './sections/services/ServicesPreview';
 import Solutions from './sections/home/Solutions';
 import ServicesSection from './sections/services/ServicesSection';
 import PortfolioSection from './sections/portfolio/PortfolioSection';
@@ -22,6 +24,8 @@ export default function App() {
         <Hero />
         <TrustBar />
         <Problems />
+        <HowWeHelp />
+        <ServicesPreview />
         <Solutions />
         <ServicesSection />
         <PortfolioSection />

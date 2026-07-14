@@ -1,31 +1,52 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import Container from '../common/Container';
 import { Button } from '../ui/Button';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    // Monitor scroll height to toggle navbar style
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 20);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const navLinks = [
-        { label: 'Problems', href: '#problems' },
-        { label: 'Solutions', href: '#solutions' },
+        { label: 'Home', href: '#home' },
         { label: 'Services', href: '#services' },
         { label: 'Portfolio', href: '#portfolio' },
-        { label: 'Process', href: '#process' },
-        { label: 'FAQ', href: '#faq' },
+        { label: 'About', href: '#about' },
+        { label: 'Contact', href: '#contact' },
     ];
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-            <Container className="flex items-center justify-between h-16 md:h-20">
-                {/* Logo */}
-                <a href="#home" className="text-xl font-extrabold text-primary flex items-center gap-2">
-                    <span className="h-8 w-8 bg-secondary rounded-lg flex items-center justify-center text-white font-black text-sm">K</span>
-                    <span>KlozeBuy</span>
+        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+            ? 'bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-premium py-3'
+            : 'bg-transparent py-5'
+            }`}>
+            <Container className="flex items-center justify-between">
+                {/* Brand Logo & Image Fallback Block */}
+                <a href="#home" className="flex items-center gap-2.5 group">
+                    <div className="h-9 w-9 bg-primary text-white font-black text-base flex items-center justify-center rounded-custom transition-transform duration-300 group-hover:scale-105 shadow-premium">
+                        {/* Try to load logo image, fall back to stylised 'N' */}
+                        <img
+                            src="/src/assets/logos/novastra_s_logo.png"
+                            alt="Novastra Studio"
+                            className="h-full w-full object-contain rounded-custom hidden"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                        />
+                        <span className="block font-sans">N</span>
+                    </div>
+                    <span className="text-lg font-bold text-primary tracking-tight">Novastra</span>
                 </a>
 
-                {/* Desktop Links */}
-                <div className="hidden lg:flex items-center gap-8">
+                {/* Navigation Middle Links */}
+                <div className="hidden lg:flex items-center gap-7">
                     {navLinks.map((link) => (
                         <a
                             key={link.label}
@@ -37,44 +58,42 @@ export default function Navbar() {
                     ))}
                 </div>
 
-                {/* Desktop CTA */}
-                <div className="hidden md:flex items-center gap-4">
-                    <Button variant="ghost" size="sm">Sign In</Button>
+                {/* CTA Actions (Desktop) */}
+                <div className="hidden md:flex items-center gap-3">
                     <Button variant="primary" size="sm" className="gap-2">
-                        Get Started <ArrowRight className="w-4 h-4" />
+                        Book Growth Audit <ArrowRight className="w-4 h-4" />
                     </Button>
                 </div>
 
-                {/* Mobile Hamburger Toggle */}
+                {/* Toggle (Mobile Menu) */}
                 <button
                     onClick={() => setIsOpen(!isOpen)}
-                    className="p-2 -mr-2 text-primary lg:hidden focus:outline-none"
-                    aria-label="Toggle Navigation Menu"
+                    className="p-2 text-primary lg:hidden focus:outline-none"
+                    aria-label="Toggle Menu"
                 >
-                    {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    {isOpen ? <X className="w-5.5 h-5.5" /> : <Menu className="w-5.5 h-5.5" />}
                 </button>
             </Container>
 
-            {/* Mobile Drawer Overlay */}
+            {/* Mobile Menu Overlay */}
             {isOpen && (
-                <div className="lg:hidden absolute top-16 left-0 right-0 border-b border-slate-100 bg-white px-6 py-8 space-y-6 shadow-xl animate-in fade-in slide-in-from-top duration-200">
-                    <div className="flex flex-col gap-5">
+                <div className="lg:hidden absolute top-full left-0 right-0 border-b border-slate-100 bg-white px-6 py-6 space-y-5 shadow-premium-lg animate-in fade-in slide-in-from-top-4 duration-200">
+                    <div className="flex flex-col gap-4">
                         {navLinks.map((link) => (
                             <a
                                 key={link.label}
                                 href={link.href}
                                 onClick={() => setIsOpen(false)}
-                                className="text-lg font-semibold text-custom-text hover:text-secondary transition-colors"
+                                className="text-base font-semibold text-custom-text hover:text-secondary transition-colors"
                             >
                                 {link.label}
                             </a>
                         ))}
                     </div>
                     <hr className="border-slate-100" />
-                    <div className="flex flex-col gap-3">
-                        <Button variant="outline" className="w-full">Sign In</Button>
-                        <Button variant="primary" className="w-full">Get Started</Button>
-                    </div>
+                    <Button variant="primary" className="w-full gap-2">
+                        Book Growth Audit <ArrowRight className="w-4 h-4" />
+                    </Button>
                 </div>
             )}
         </nav>
