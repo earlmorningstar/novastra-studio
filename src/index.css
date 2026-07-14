@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  /* Design Tokens / Colors */
+  --color-primary: #0F172A;
+  --color-secondary: #2563EB;
+  --color-accent: #06B6D4;
+  --color-light-section: #F8FAFC;
+  --color-custom-text: #1E293B;
+  --color-muted-text: #64748B;
+}
+
+/* Global resets and base styles */
+@layer base {
+  body {
+    background-color: #FFFFFF;
+    color: var(--color-custom-text);
+    @apply antialiased;
+  }
+}
